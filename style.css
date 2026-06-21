@@ -1,0 +1,43 @@
+.image-wrapper {
+  position: relative;
+  width: 1280px;
+  height: 768px;
+  object-fit: cover;
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.image-main {
+  z-index: 2;
+
+  /* Створимо отвiр в головному зображеннi */
+  /* radial-gradient - щоб отвiр був круглий */
+  /* circle 50px - радiус; at var(--x) var(--y) - позицiя центра кола */
+  /* transparent 0 - щоб колiр в центру був прозорий */
+  /* transparent 50px- выдповыдаэ за те що вiд центра на 50px все теж було прозоре */
+  /* black 51px - починаючи з 51px зображення знову стане видимим */
+
+  mask-image: radial-gradient(
+    circle 50px at var(--x) var(--y),
+    transparent 0,
+    transparent 50px,
+    black 51px
+  );
+
+  -webkit-image-image: radial-gradient(
+    circle 50px at var(--x) var(--y),
+    transparent 0,
+    transparent 50px,
+    black 51px
+  );
+}
+
+.image-secondary {
+  z-index: 1;
+}
